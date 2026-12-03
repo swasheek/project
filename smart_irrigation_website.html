@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Irrigation | Intelligent Watering System</title>
+<style>
+:root{--bg:#071522;--panel:#102638;--panel2:#132e42;--line:#24475b;--text:#eaf6f7;--muted:#9bb7c3;--green:#52e0a1;--blue:#46c8f5;--amber:#ffc66d;--red:#ff7d79}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#12344a 0,#071522 42%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:auto;padding:28px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#45e0a0,#32b6e8);display:grid;place-items:center;color:#06202b;font-size:23px}
+.pill{border:1px solid #2d586b;border-radius:999px;padding:7px 12px;color:#a8d7dd;font-size:12px;letter-spacing:.8px;text-transform:uppercase}
+.hero{padding:48px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}.eyebrow{color:var(--green);font-size:12px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;margin:12px 0 18px;letter-spacing:-2px}.hero p{color:var(--muted);max-width:650px;font-size:17px}.hero-card{background:linear-gradient(145deg,#12344a,#0c2233);border:1px solid #28536a;border-radius:24px;padding:22px;box-shadow:0 20px 70px #0005}
+.hero-card .big{font-size:13px;color:var(--muted)}.hero-card strong{font-size:34px;display:block;margin:5px 0}.hero-card small{color:var(--green)}
+.section{margin-top:34px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px}.section h2{font-size:24px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:linear-gradient(145deg,#10283a,#0c2030);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
+.kpi{display:flex;justify-content:space-between;align-items:center;gap:10px}.kpi-label{color:var(--muted);font-size:13px}.kpi-value{font-size:30px;font-weight:800}.status{font-size:12px;font-weight:800;padding:6px 10px;border-radius:99px;background:#173c35;color:var(--green)}
+input[type=range]{width:100%;accent-color:var(--green);margin:16px 0 8px;cursor:pointer}.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.gauge{height:12px;background:#203d4e;border-radius:99px;overflow:hidden;margin:16px 0 8px}.gauge>div{height:100%;width:42%;background:linear-gradient(90deg,#ffb85c,#52e0a1);border-radius:99px;transition:width .35s}
+button{background:linear-gradient(135deg,#51e0a1,#36bde5);color:#06202b;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer}button.secondary{background:#19384b;color:var(--text);border:1px solid #31576b}button:hover{filter:brightness(1.08)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.diagram{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:center}.node{background:#143449;border:1px solid #2b586c;border-radius:13px;padding:14px 10px;text-align:center;font-size:12px;min-height:88px;display:flex;flex-direction:column;justify-content:center;gap:5px}.node b{font-size:14px;color:#e8ffff}.arrow{color:var(--green);text-align:center;font-size:22px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{border-left:2px solid #2d6373;padding:4px 12px 4px 14px}.step .num{color:var(--green);font-size:12px;font-weight:900;letter-spacing:1px}.step h3{font-size:15px;margin:5px 0}.step p{font-size:12px;color:var(--muted);margin:0}
+.chart-wrap{height:230px;position:relative}canvas{width:100%;height:100%;display:block}.chart-legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-top:8px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.plant-scene{height:250px;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(#163b50 0 62%,#5b4933 62%);border:1px solid #2b5264}
+.sun{position:absolute;right:28px;top:20px;width:38px;height:38px;background:#ffd477;border-radius:50%;box-shadow:0 0 30px #ffd47766}
+.plant{position:absolute;bottom:73px;left:50%;transform:translateX(-50%);font-size:82px;filter:drop-shadow(0 8px 5px #07152277)}
+.soil{position:absolute;bottom:0;left:0;right:0;height:73px;background:repeating-linear-gradient(165deg,#6c5239,#6c5239 9px,#5b452f 10px,#5b452f 17px)}
+.pipe{position:absolute;left:8%;right:8%;bottom:93px;height:8px;background:#7b9aa2;border-radius:8px}.pipe:after{content:"";position:absolute;right:7%;top:-13px;width:8px;height:24px;background:#7b9aa2;border-radius:5px}
+.water{position:absolute;right:13%;bottom:78px;width:8px;height:30px;background:var(--blue);border-radius:99px;opacity:0;animation:drip .65s infinite}.running .water{opacity:1}
+@keyframes drip{0%{transform:translateY(-8px);opacity:0}35%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+.scene-label{position:absolute;left:14px;top:13px;background:#071522aa;border:1px solid #ffffff25;border-radius:9px;padding:6px 9px;font-size:11px}
+.footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:34px}.span8,.span4,.span6{grid-column:span 12}.diagram{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.steps{grid-template-columns:1fr 1fr}.section-head{display:block}}
+@media(max-width:430px){.steps{grid-template-columns:1fr}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">💧</div><span>SMART<span style="color:var(--green)">IRRIGATE</span></span></div>
+    <div class="pill">IoT • Water-efficient farming</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Grow more. Waste less.</div>
+      <h1>Water only<br><span style="color:var(--green)">when needed.</span></h1>
+      <p>A smart irrigation system checks soil moisture continuously. When the soil becomes too dry, the controller starts the pump. Once the soil reaches the healthy moisture level, watering stops automatically.</p>
+    </div>
+    <div class="hero-card">
+      <div class="big">LIVE SYSTEM STATUS</div>
+      <strong id="heroStatus">Monitoring soil</strong>
+      <small id="heroSub">Pump is currently OFF</small>
+      <div class="gauge"><div id="heroGauge"></div></div>
+      <div class="kpi"><span class="kpi-label">Soil moisture</span><span id="heroMoisture" class="kpi-value">42%</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>01 / Live system simulator</h2><p>Move the slider to simulate the sensor reading. The pump responds automatically.</p></div><div class="pill">Interactive demo</div></div>
+    <div class="grid">
+      <div class="card span8">
+        <div class="kpi"><div><div class="kpi-label">Soil moisture sensor reading</div><div class="kpi-value"><span id="moistureValue">42</span><small style="font-size:15px;color:var(--muted)">%</small></div></div><span class="status" id="pumpStatus">PUMP OFF</span></div>
+        <input id="moistureSlider" type="range" min="0" max="100" value="42" aria-label="Soil moisture percentage">
+        <div class="range-labels"><span>0% · Very dry</span><span>50% · Medium</span><span>100% · Saturated</span></div>
+        <div class="gauge"><div id="moistureGauge"></div></div>
+        <div class="kpi"><span class="kpi-label">Automatic watering threshold</span><strong>35% ON / 60% OFF</strong></div>
+        <div class="controls"><button id="dryBtn">Simulate dry soil</button><button id="wetBtn" class="secondary">Simulate moist soil</button><button id="resetBtn" class="secondary">Reset demo</button></div>
+        <p class="hint">Control logic uses two thresholds (hysteresis): pump starts at 35% or below and keeps running until moisture reaches 60%. This prevents rapid ON/OFF switching.</p>
+      </div>
+      <div class="card span4">
+        <div class="kpi-label">Watering activity</div>
+        <div class="plant-scene" id="plantScene">
+          <div class="sun"></div><div class="scene-label" id="sceneLabel">Soil moisture: 42%</div>
+          <div class="pipe"></div><div class="water"></div><div class="plant">🌱</div><div class="soil"></div>
+        </div>
+        <p id="sceneMessage" class="hint">Soil has enough moisture. The pump remains off.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>02 / How the system works</h2><p>Follow the signal from the soil to the water pump and back.</p></div></div>
+    <div class="card">
+      <div class="diagram">
+        <div class="node"><span>🌱</span><b>Soil</b><span>Moisture changes</span></div><div class="arrow">→</div>
+        <div class="node"><span>📡</span><b>Moisture sensor</b><span>Measures water level</span></div><div class="arrow">→</div>
+        <div class="node"><span>🧠</span><b>Controller</b><span>Compares with threshold</span></div>
+      </div>
+      <div style="text-align:center;color:var(--green);font-size:22px;margin:8px">↓</div>
+      <div class="diagram" style="grid-template-columns:1fr 1fr 1fr">
+        <div class="node"><span>🔌</span><b>Relay module</b><span>Switches pump power</span></div><div class="arrow">→</div>
+        <div class="node"><span>🚿</span><b>Water pump / valve</b><span>Supplies water to soil</span></div>
+      </div>
+      <p class="hint">Feedback loop: after watering, the sensor measures the soil again. The controller stops the pump when the target moisture level is reached.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>03 / Step-by-step operation</h2><p>The automatic decision cycle, from sensing to stopping.</p></div></div>
+    <div class="card">
+      <div class="steps">
+        <div class="step"><div class="num">STEP 01</div><h3>Measure</h3><p>The soil moisture sensor reads how wet or dry the soil is.</p></div>
+        <div class="step"><div class="num">STEP 02</div><h3>Send data</h3><p>The sensor sends its reading to a microcontroller such as Arduino.</p></div>
+        <div class="step"><div class="num">STEP 03</div><h3>Compare</h3><p>The controller checks the reading against the moisture thresholds.</p></div>
+        <div class="step"><div class="num">STEP 04</div><h3>Water</h3><p>If soil is dry, the relay turns the pump on and water reaches the roots.</p></div>
+        <div class="step"><div class="num">STEP 05</div><h3>Stop & repeat</h3><p>At the target moisture, the pump turns off. Monitoring continues.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>04 / Flowchart</h2><p>Decision-making logic used by the controller.</p></div></div>
+    <div class="card">
+      <div class="diagram" style="grid-template-columns:repeat(3,1fr)">
+        <div class="node"><b>START</b><span>Power on system</span></div><div class="arrow">→</div><div class="node"><b>Read sensor</b><span>Get moisture value</span></div>
+      </div>
+      <div style="text-align:center;color:var(--green);font-size:22px;margin:7px">↓</div>
+      <div class="diagram" style="grid-template-columns:1fr 1fr">
+        <div class="node" style="border-color:#c58b45"><b>Is moisture ≤ 35%?</b><span>YES → Turn pump ON</span></div>
+        <div class="node" style="border-color:#43bd91"><b>Is pump ON and moisture ≥ 60%?</b><span>YES → Turn pump OFF</span></div>
+      </div>
+      <div class="diagram" style="grid-template-columns:1fr 1fr;margin-top:10px">
+        <div class="node"><b>Keep watering</b><span>Recheck sensor reading</span></div>
+        <div class="node"><b>Keep pump OFF</b><span>Wait and monitor</span></div>
+      </div>
+      <div style="text-align:center;color:var(--green);font-size:22px;margin:7px">↻</div>
+      <div class="node" style="max-width:260px;margin:auto"><b>Repeat cycle</b><span>Continuously monitor soil</span></div>
+      <p class="hint">If moisture is between 35% and 60%, the controller keeps its previous pump state. This is the hysteresis band.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>05 / Moisture & pump graph</h2><p>A live sample history updates as you use the simulator.</p></div></div>
+    <div class="grid">
+      <div class="card span8">
+        <div class="chart-wrap"><canvas id="chart" aria-label="Graph of soil moisture and pump state"></canvas></div>
+        <div class="chart-legend"><span><i class="dot" style="background:var(--green)"></i>Soil moisture (%)</span><span><i class="dot" style="background:var(--blue)"></i>Pump ON</span><span><i class="dot" style="background:var(--amber)"></i>Target OFF level (60%)</span></div>
+      </div>
+      <div class="card span4">
+        <div class="kpi-label">Current reading</div><div class="kpi-value" id="graphReading">42%</div>
+        <div class="kpi-label" style="margin-top:14px">Pump state</div><div class="kpi-value" id="graphPump" style="font-size:22px;color:var(--green)">OFF</div>
+        <div class="kpi-label" style="margin-top:14px">System decision</div><p id="decisionText" style="margin:4px 0;color:var(--muted)">Moisture is above the start threshold. No watering needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><h2>06 / Main components</h2><p>Typical parts needed to build a real prototype.</p></div></div>
+    <div class="grid">
+      <div class="card span6"><h3>🌡️ Soil moisture sensor</h3><p class="hint">Measures the water content in soil and sends an electrical signal to the controller. A capacitive sensor is usually more durable than a basic resistive type.</p></div>
+      <div class="card span6"><h3>🧠 Microcontroller</h3><p class="hint">Arduino or ESP32 reads the sensor value and decides when watering should start or stop.</p></div>
+      <div class="card span6"><h3>🔌 Relay module</h3><p class="hint">Acts as an electrically controlled switch between the low-voltage controller and a suitably rated pump circuit.</p></div>
+      <div class="card span6"><h3>🚰 Pump, pipe & power</h3><p class="hint">Moves water from a tank to the plant. Choose a pump and power supply rated for the intended system.</p></div>
+    </div>
+  </section>
+  <footer class="footer"><span>SMARTIRRIGATE · Interactive educational prototype</span><span>Demo only — connect real hardware for physical watering.</span></footer>
+</div>
+<script>
+const slider=document.getElementById('moistureSlider');
+let moisture=42, pump=false;
+let history=[42,39,36,33,35,38,42];
+function update(value,record=true){
+  moisture=Number(value);
+  if(!pump && moisture<=35) pump=true;
+  else if(pump && moisture>=60) pump=false;
+  slider.value=moisture;
+  document.getElementById('moistureValue').textContent=moisture;
+  document.getElementById('heroMoisture').textContent=moisture+'%';
+  document.getElementById('graphReading').textContent=moisture+'%';
+  document.getElementById('moistureGauge').style.width=moisture+'%';
+  document.getElementById('heroGauge').style.width=moisture+'%';
+  const status=document.getElementById('pumpStatus');
+  status.textContent=pump?'PUMP ON':'PUMP OFF';
+  status.style.background=pump?'#493327':'#173c35';
+  status.style.color=pump?'#ffc66d':'#52e0a1';
+  document.getElementById('heroStatus').textContent=pump?'Watering plants':'Monitoring soil';
+  document.getElementById('heroSub').textContent=pump?'Pump is ON · water is flowing':'Pump is currently OFF';
+  document.getElementById('sceneLabel').textContent='Soil moisture: '+moisture+'%';
+  document.getElementById('plantScene').classList.toggle('running',pump);
+  document.getElementById('sceneMessage').textContent=pump?'Water is flowing to the soil. The sensor keeps checking moisture.':'Soil has enough moisture. The pump remains off.';
+  document.getElementById('graphPump').textContent=pump?'ON':'OFF';
+  document.getElementById('graphPump').style.color=pump?'var(--amber)':'var(--green)';
+  document.getElementById('decisionText').textContent=pump?'Soil is dry or still below the stop level. Keep watering until it reaches 60%.':(moisture<=35?'Dry soil detected. Start the pump.':'Moisture is sufficient. No watering needed.');
+  if(record){history.push(moisture);if(history.length>24)history.shift();}
+  drawChart();
+}
+slider.addEventListener('input',e=>update(e.target.value));
+document.getElementById('dryBtn').onclick=()=>update(20);
+document.getElementById('wetBtn').onclick=()=>update(72);
+document.getElementById('resetBtn').onclick=()=>{pump=false;history=[42,39,36,33,35,38,42];update(42,false)};
+function drawChart(){
+ const canvas=document.getElementById('chart'),rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+ canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;
+ const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+ const w=rect.width,h=rect.height,p={l:34,r:12,t:14,b:27},cw=w-p.l-p.r,ch=h-p.t-p.b;
+ ctx.clearRect(0,0,w,h);ctx.font='11px Segoe UI';ctx.fillStyle='#9bb7c3';ctx.strokeStyle='#29495b';ctx.lineWidth=1;
+ [0,20,40,60,80,100].forEach(v=>{let y=p.t+ch-(v/100)*ch;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(v,p.l-25,y+4)});
+ let y60=p.t+ch-.6*ch;ctx.setLineDash([5,4]);ctx.strokeStyle='#ffc66d';ctx.beginPath();ctx.moveTo(p.l,y60);ctx.lineTo(w-p.r,y60);ctx.stroke();ctx.setLineDash([]);
+ if(history.length>1){ctx.strokeStyle='#52e0a1';ctx.lineWidth=2.7;ctx.beginPath();history.forEach((v,i)=>{let x=p.l+(i/(Math.max(23,history.length-1)))*cw,y=p.t+ch-(v/100)*ch;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();let x=p.l+((history.length-1)/23)*cw,y=p.t+ch-(history[history.length-1]/100)*ch;ctx.fillStyle='#52e0a1';ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle='#9bb7c3';ctx.fillText('Earlier readings',p.l,h-5);ctx.fillText('Now',w-35,h-5);
+}
+window.addEventListener('resize',drawChart);update(42,false);
+</script>
+</body>
+</html>
